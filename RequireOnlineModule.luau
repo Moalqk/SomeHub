@@ -5,7 +5,7 @@ local RequireCache = {} -- Store required ModuleScripts for further use (ModuleS
 local function ARequire(ModuleScript)
 	local Cached = RequireCache[ModuleScript]
 	if Cached then -- If module is already loaded, return it.
-		return Cached
+		return unpack(Cached)
 	end
 
 	local Source = ModuleScript.Source
@@ -15,11 +15,11 @@ local function ARequire(ModuleScript)
 	fenv.script = ModuleScript -- Set script variable.
 	fenv.require = ARequire -- Overwrite require so it can require other modulescripts and so forth.
 
-	local Output = LoadedSource() -- Execute the module
+	local Output = { LoadedSource() } -- Execute the module
 
 	RequireCache[ModuleScript] = Output -- Store module in cache for further use.
 
-	return Output -- Return the result to the executor
+	return unpack(Cached) -- Return the result to the executor
 end
 
 local function ARequireController(AssetId)
