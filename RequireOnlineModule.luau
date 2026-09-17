@@ -19,7 +19,7 @@ local function ARequire(ModuleScript)
 
 	RequireCache[ModuleScript] = Output -- Store module in cache for further use.
 
-	return unpack(Output) -- Return the result to the executor
+	return unpack(Output)
 end
 
 local function ARequireController(AssetId)
