@@ -31,10 +31,7 @@ function StreamBuffer:reserve(extra)
 		return
 	end
 
-	local newCap = self.cap
-	while newCap < needed do
-		newCap *= 2
-	end
+	local newCap = math.max(self.cap * 2, needed, 64)
 
 	local newBuf = buffer.create(newCap)
 	buffer.copy(newBuf, 0, self.buf, 0, self.len)
